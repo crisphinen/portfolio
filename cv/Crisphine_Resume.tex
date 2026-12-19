@@ -52,7 +52,7 @@ Machine learning $\cdot$ LLM agents for hardware design $\cdot$ LLM agent securi
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section*{Education}
 \entry{Southern Illinois University Carbondale}{Aug 2025 -- Present}
-\subentry{M.S., Electrical and Computer Engineering \quad GPA: 3.945 / 4.0}{Carbondale, IL}
+\subentry{M.S., Electrical and Computer Engineering \quad GPA: 3.955 / 4.0}{Carbondale, IL}
 \begin{itemize}
   \item Advisor: Prof.\ Ning Weng
 \end{itemize}
@@ -67,10 +67,10 @@ Machine learning $\cdot$ LLM agents for hardware design $\cdot$ LLM agent securi
 \section*{Publications}
 \textbf{Under Review}
 \begin{itemize}
-  \item N. C. Macharia, N. Weng. ``Corroborating Telemetry: Resilient LLM-Driven Network
-        Operations at the Cyber Tactical Edge.'' Under review, 2026.
-  \item N. C. Macharia, N. Weng. ``Towards Trustworthy IoT Network Security: Interpretable
-        Open-Set Intrusion Detection.'' Under review, 2026.
+  \item N. C. Macharia, N. Weng. ``Provenance-Anchored Corroboration: Defending LLM Network
+        Agents Against False Telemetry Diagnoses.'' Under review, 2026.
+  \item N. C. Macharia, N. Weng. ``Evaluating Interpretable Open-Set Intrusion Detection in IoT
+        Networks.'' Under review, 2026.
 \end{itemize}
 \vspace{0.3em}
 \textbf{Conference Papers}
@@ -82,32 +82,38 @@ Machine learning $\cdot$ LLM agents for hardware design $\cdot$ LLM agent securi
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section*{Research \& Projects}
-\entry{Resilient LLM-Driven Network Operations at the Cyber Tactical Edge}{2025 -- Present}
+\entry{Defending LLM Network Agents Against False Telemetry Diagnoses}{2025 -- Present}
 \subentry{Southern Illinois University Carbondale}{}
 \begin{itemize}
-  \item Showed that a false diagnosis injected over unauthenticated syslog, SNMP, or gNMI steers an
-        LLM network-operations agent into harmful reconfiguration on every trial, against 5\% for the
-        same payload written as a direct instruction.
-  \item Ruled out taint-based sanitization for this setting: masking device identifiers drops
-        root-cause localization from 100\% to 0\%.
-  \item Built \textit{Ground-Truth Corroboration}, a verifier that passes a remediation-bearing claim
-        only when live device state confirms it. Injection-attributable attack success drops to 0\%,
-        at about 0.18 s per check, across six models on an eight-router multi-AS topology.
+  \item Showed that a false diagnosis sent over unauthenticated syslog, SNMP, or streaming telemetry
+        steers a GPT-4o network agent into harmful reconfiguration in 100\% of trials.
+  \item Showed that reformatted payloads evade an adapted AIOpsShield sanitizer in 85--100\% of trials.
+  \item Built \textit{Provenance-Anchored Corroboration}, an LLM-free filter that checks fault claims
+        against device state. It withheld every recognized false-fault advisory for three objectives
+        and raised repair of one silent fault from 25 to 59 of 60 trials over withholding all advisories.
 \end{itemize}
 \vspace{0.25em}
 \entry{Interpretable Open-Set IoT Intrusion Detection}{2025 -- Present}
 \subentry{Southern Illinois University Carbondale}{}
 \begin{itemize}
-  \item Compared Concept Bottleneck Models (CBMs) and Neuro-Symbolic NIDS (NeSy-NIDS) for IoT
+  \item Evaluated Concept Bottleneck Models (CBMs) and a neuro-symbolic NIDS (NeSy-NIDS) for IoT
         traffic classification and open-set detection on CTU-IoT-23, CIC-IoT-2023 and TON\_IoT.
-  \item Showed that jointly trained CBMs and NeSy-NIDS classify known traffic as accurately as an
-        unconstrained MLP, with NeSy-NIDS giving the highest CTU-IoT-23 OOD AUROC (0.904 vs.\ 0.874).
-  \item Measured how far the explanations account for decisions: NeSy-NIDS agrees with its neural
-        head on 97--100\% of flows but with its rules on only 32--55\%.
-  \item Found that open-set detection depends on dataset, model and detection score, and released
-        code, data splits and pre-trained models.
+  \item Showed with a vocabulary ceiling and concept and rule interventions that the jointly trained
+        and hybrid CBMs and NeSy-NIDS match an MLP without classifying from their concepts or rules.
+  \item Found that NeSy-NIDS raises CTU-IoT-23 OOD AUROC from 0.874 to 0.904 over the MLP but trails it
+        on CIC-IoT-2023, and that no neural model keeps its accuracy on an unseen capture period.
+        Released code, splits and models.
 \end{itemize}
 \vspace{0.25em}
+\entry{16-Term Signed MAC Accelerator with AXI UART Lite on a Basys 3 FPGA}{2026}
+\subentry{Southern Illinois University Carbondale (ECE 528, two-person project)}{}
+\begin{itemize}
+  \item Designed a four-lane signed 8-bit multiply-accumulate datapath in Verilog with writable weight
+        and activation memories, and a custom AXI4-Lite bridge to the Vivado AXI UART Lite core.
+  \item Met timing at 100 MHz (+4.411 ns setup slack) with zero DRC violations, using 263 LUTs and six
+        DSP slices. All three tests on the physical board matched the Python reference.
+\end{itemize}
+\pagebreak
 \entry{Sneak Path Mitigation in a Crossbar-Based AI Accelerator}{2025}
 \subentry{Southern Illinois University Carbondale}{}
 \begin{itemize}
@@ -183,7 +189,7 @@ Machine learning $\cdot$ LLM agents for hardware design $\cdot$ LLM agent securi
 {\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{@{}p{0.20\textwidth}p{0.76\textwidth}@{}}
   \textbf{EDA \& Design} & Cadence Virtuoso, SPICE simulation, 45 nm GPDK45 \\
-  \textbf{HDL}           & VHDL, Verilog, FPGA/CPLD \\
+  \textbf{HDL \& FPGA}   & Verilog, VHDL, FPGA/CPLD, Vivado, AXI4-Lite, Artix-7 (Basys 3) \\
   \textbf{Programming}   & Python, MATLAB, Simulink \\
   \textbf{Networking}    & LTE/5G, FTTX, MPLS, RSSI/Wi-Fi fingerprinting \\
   \textbf{Hardware}      & Arduino, Raspberry Pi, NodeMCU \\

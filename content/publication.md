@@ -4,11 +4,11 @@ title: "Publications"
 
 ### Under Review
 
-**Corroborating Telemetry: Resilient LLM-Driven Network Operations at the Cyber Tactical Edge**  
+**Provenance-Anchored Corroboration: Defending LLM Network Agents Against False Telemetry Diagnoses**  
 **N. C. Macharia**, N. Weng  
 *Under review · 2026*
 
-**Towards Trustworthy IoT Network Security: Interpretable Open-Set Intrusion Detection**  
+**Evaluating Interpretable Open-Set Intrusion Detection in IoT Networks**  
 **N. C. Macharia**, N. Weng  
 *Under review · 2026*
 

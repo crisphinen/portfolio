@@ -12,10 +12,10 @@ I am advised by [Prof. Ning Weng](https://scholar.google.com/citations?user=G8ol
 
 ## Recent Publications
 
-**Corroborating Telemetry: Resilient LLM-Driven Network Operations at the Cyber Tactical Edge** *(under review)*  
+**Provenance-Anchored Corroboration: Defending LLM Network Agents Against False Telemetry Diagnoses** *(under review)*  
 **N. C. Macharia**, N. Weng
 
-**Towards Trustworthy IoT Network Security: Interpretable Open-Set Intrusion Detection** *(under review)*  
+**Evaluating Interpretable Open-Set Intrusion Detection in IoT Networks** *(under review)*  
 **N. C. Macharia**, N. Weng
 
 → [All publications](/publication)
