@@ -26,7 +26,7 @@ Two things go wrong with ML-based intrusion detection: you cannot tell why traff
 
 ### 16-Term Signed MAC Accelerator on a Basys 3 FPGA
 {{< project-figure src="img/img-mac-arch.png" alt="MAC architecture with weight and activation memories, four multipliers, product registers, an adder tree and an accumulator" caption="Reference MAC architecture: four signed multipliers, registered products, an adder tree, and a feedback accumulator." >}}
-*(ECE 528 team project)*  
+*(ECE 528 course project)*  
 Multiply-accumulate is the basic operation of neural network inference hardware. This accelerator computes a 16-term dot product of signed 8-bit weights and activations sent from a host PC. The values arrive over UART as a 32-byte frame and are stored in two writable memories, one for weights and one for activations. The datapath multiplies four pairs in parallel, registers the products, sums them in an adder tree, and adds the sum to a 32-bit accumulator. Four such groups complete one dot product, and the result returns to the host as four bytes.
 {{< /project-figure >}}
 
