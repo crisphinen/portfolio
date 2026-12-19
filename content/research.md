@@ -37,8 +37,17 @@ It was verified at three levels: the MAC datapath alone in simulation, the full 
 {{< /project-figure >}}
 
 ### Sneak Path Mitigation in a Crossbar-Based AI Accelerator
-{{< project-figure src="img/img-crossbar.png" alt="1D1R crossbar schematic and simulation result" caption="1D1R diode-modified crossbar schematic with transient simulation confirming sneak path suppression." >}}
-Memristor crossbars used for in-memory inference leak current along unselected paths, which corrupts every read. I built a 1D1R cell, a diode in series with each memristor, in Cadence Virtuoso and brought read error down from **3,430% to under 10%**.
+{{< project-figure src="img/img-crossbar.png" alt="Passive 3x3 crossbar schematic in Cadence Virtuoso with a resistor at each intersection" caption="Before: passive 3×3 crossbar in Cadence Virtuoso, with a resistor at each intersection and nothing to block sneak currents." >}}
+*(ECE 510 course project)*  
+Memristor crossbars multiply a vector by a matrix in one analog step. Each cell's conductance stores a weight, and the cell currents add up along each column. In a passive array, current also leaks through unselected cells, which corrupts the reading. I simulated this in a 3×3 array, with resistors standing in for the memristors. The target cell should give 1 µA, but the column read 35.3 µA, an error of **3,430%**. Most of the excess flows through three low-resistance neighbouring cells.
+{{< /project-figure >}}
+
+{{< project-figure src="img/img-crossbar-1d1r.png" alt="1D1R crossbar schematic in Cadence Virtuoso with a diode in series with each resistor" caption="After: 1D1R diode-modified crossbar, with a diode in series with every resistor. The circled nodes are the ones plotted below." >}}
+I placed a diode in series with each resistor, which makes a one-diode-one-resistor (1D1R) cell. The selected cell still conducts, but a sneak current would have to cross a diode backwards, so it is blocked. The diode's saturation current sets the trade-off. If it is too low, the forward voltage drop cuts the signal. If it is too high, reverse leakage brings the sneak current back. I compared three values and chose 10⁻⁸ A, which is typical of a Schottky diode.
+{{< /project-figure >}}
+
+{{< project-figure src="img/img-crossbar-result.png" alt="Spectre transient simulation of the 1D1R crossbar showing a steady column current of about 0.93 microamps" caption="Spectre transient simulation of the 1D1R crossbar. The column output (magenta) settles at about 0.93 µA, and the unselected cell (green) carries almost no current." >}}
+With the diodes in place, the column reads about 0.93 µA, which brings the error from 3,430% to **under 10%**. The remaining gap comes from the diode's forward voltage drop. Reverse leakage adds up as the array grows, so I estimate that these diode settings suit arrays up to roughly 50×50 to 100×100.
 {{< /project-figure >}}
 
 ### Full-Custom CMOS XOR Gate Layout and Verification
