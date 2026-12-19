@@ -25,9 +25,15 @@ Two things go wrong with ML-based intrusion detection: you cannot tell why traff
 ## Past Projects
 
 ### 16-Term Signed MAC Accelerator on a Basys 3 FPGA
-{{< project-figure src="img/img-mac.jpg" alt="Block diagram of the MAC accelerator and two photos of the Basys 3 board showing the result" caption="Final data path from the host to the accumulator, and the Basys 3 display showing both halves of the result 0xFFFFD515 (−10,987)." >}}
-*(ECE 528 course project, with Vinod Kumar)*  
-Multiply-accumulate is the basic operation of neural network inference hardware. We built an accelerator that takes 16 signed 8-bit weights and 16 activations from a host over UART, computes four products in parallel, and returns a 32-bit dot product. A custom AXI4-Lite bridge connects it to the Vivado AXI UART Lite core. The routed design **meets timing at 100 MHz** with +4.411 ns of setup slack and zero DRC violations, using 263 LUTs, 247 registers and six DSP slices. All three hardware tests on the board matched the software reference, including one with the extreme values −128 and 127.
+{{< project-figure src="img/img-mac-arch.png" alt="MAC architecture with weight and activation memories, four multipliers, product registers, an adder tree and an accumulator" caption="Reference MAC architecture: four signed multipliers, registered products, an adder tree, and a feedback accumulator. Figure from the ECE 528 project specification." >}}
+*(ECE 528 team project)*  
+Multiply-accumulate is the basic operation of neural network inference hardware. This accelerator computes a 16-term dot product of signed 8-bit weights and activations sent from a host PC. The values arrive over UART as a 32-byte frame and are stored in two writable memories, one for weights and one for activations. The datapath multiplies four pairs in parallel, registers the products, sums them in an adder tree, and adds the sum to a 32-bit accumulator. Four such groups complete one dot product, and the result returns to the host as four bytes.
+{{< /project-figure >}}
+
+{{< project-figure src="img/img-mac.jpg" alt="Block diagram of the final implementation and two photos of the Basys 3 board showing the result" caption="Final implementation from the host to the accumulator, and the Basys 3 display showing both halves of the result 0xFFFFD515 (−10,987)." >}}
+The first version used separate UART receive and transmit blocks. The final version uses the Vivado AXI UART Lite core instead. A custom AXI4-Lite bridge polls its status register, reads incoming bytes, and queues the result bytes. The design is written in Verilog and targets the Artix-7 on a Digilent Basys 3 board.
+
+It was verified at three levels: the MAC datapath alone in simulation, the full UART path in simulation, and the physical board against a Python reference. All three board tests matched, including one with the extreme values −128 and 127, and new data loaded each time without a reset. The routed design **meets timing at 100 MHz** with +4.411 ns of setup slack and zero DRC violations. It uses 263 LUTs, 247 registers and six DSP slices, with an estimated on-chip power of 0.08 W.
 {{< /project-figure >}}
 
 ### Sneak Path Mitigation in a Crossbar-Based AI Accelerator
