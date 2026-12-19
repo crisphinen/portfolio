@@ -37,7 +37,6 @@ It was verified at three levels: the MAC datapath alone in simulation, the full 
 
 ### Sneak Path Mitigation in a Crossbar-Based AI Accelerator
 {{< project-figure src="img/img-crossbar.png" alt="Passive 3x3 crossbar schematic in Cadence Virtuoso with a resistor at each intersection" caption="Before: passive 3×3 crossbar in Cadence Virtuoso, with a resistor at each intersection and nothing to block sneak currents." >}}
-*(ECE 510 course project)*  
 Memristor crossbars multiply a vector by a matrix in one analog step. Each cell's conductance stores a weight, and the cell currents add up along each column. In a passive array, current also leaks through unselected cells, which corrupts the reading. I simulated this in a 3×3 array, with resistors standing in for the memristors. The target cell should give 1 µA, but the column read 35.3 µA, an error of **3,430%**. Most of the excess takes one route through three neighbouring cells: R12, R22, then R21. Together they offer 30 kΩ, while the target cell R11 is 1 MΩ, so the unwanted path carries far more current than the cell being read.
 {{< /project-figure >}}
 
