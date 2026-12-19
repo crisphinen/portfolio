@@ -22,6 +22,15 @@ I am advised by [Prof. Ning Weng](https://scholar.google.com/citations?user=G8ol
 
 ---
 
+## Selected Projects
+
+**[16-Term Signed MAC Accelerator on a Basys 3 FPGA](/research/#16-term-signed-mac-accelerator-on-a-basys-3-fpga)** *(ECE 528 course project)*  
+A Verilog accelerator that computes a 16-term dot product of signed 8-bit weights and activations sent from a host PC over UART. It meets timing at 100 MHz, and all three board tests matched the Python reference.
+
+→ [All projects](/research)
+
+---
+
 ## Education
 
 - **MSc, Electrical and Computer Engineering** — Southern Illinois University Carbondale *(2025 – present)*
