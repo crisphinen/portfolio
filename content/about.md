@@ -18,3 +18,14 @@ Supervisor: Prof. Ning Weng
 GITAM School of Technology, Bangalore, India  
 First Class  
 Thesis: *Wireless Localization on Constrained Hardware*
+
+---
+
+## Technical Skills
+
+- **EDA and design:** Cadence Virtuoso, SPICE simulation, 45 nm GPDK45
+- **HDL and FPGA:** Verilog, VHDL, FPGA/CPLD, Vivado, AXI4-Lite, Artix-7 (Basys 3)
+- **Programming:** Python, MATLAB, Simulink, SQL, LaTeX, Git, Linux
+- **Machine learning:** PyTorch, scikit-learn, LLM agents (tool calling, LangGraph)
+- **Networking:** LTE/5G, FTTX, MPLS, OSPF/BGP (FRRouting, containerlab), Wi-Fi fingerprinting
+- **Hardware:** Arduino, Raspberry Pi, NodeMCU
